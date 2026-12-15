@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-marketpl-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiMarketplaceLis",
+  "ontologySha256": "b7feaa5c66a25f2d144134d99f6afcf3dd68cf0e967d17708a8687dec8870370",
+  "ontologyMetadataSha256": "23ccbb9a8f5b87547af82e7765811fac7180fff89cfcc512efbeec0102b20ad6",
+  "sdkTreeSha256": "a6b6d3f4ac906a3a31f35df8df906a1a5d23b400dc41a5f7127c70f5e732a179",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "92e5e30d9e558e59019c7ab606b76d7fcfba6eb621f1b8fbd94d88f7af93aa5a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "12ceb5cd01b4fe4763984dce7863f9a52c2b4bcfe5b2163cb66adeb9b44da3b8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7a9c84bf6d8a74d0a67eb2c10401161cd892de3c2da338756262ac5108c8458b"
+    },
+    {
+      "path": "sdk/ontology/actions/admitListingDecision.ts",
+      "sha256": "28d270b39606ba7eecfa49006c1aa8fcc3abe655b6453b3f50d8445305372cfb"
+    },
+    {
+      "path": "sdk/ontology/actions/compileBuyerSnapshot.ts",
+      "sha256": "6d70e2fa98334548a52226ad464632d0de8ab9ec3aa16446478eebc1b2f62e2f"
+    },
+    {
+      "path": "sdk/ontology/actions/draftListingCopy.ts",
+      "sha256": "1a6351d26dc5ab0f73165fc1c905d7a28db9f648188260d6b6ffcb78d55e675a"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSnapshotToEdge.ts",
+      "sha256": "e4e200016fa84c2f5577af2bff8f817a472a132547146fe3f8a5e9f07ce50d30"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseListingConcern.ts",
+      "sha256": "6821f6211d9ccf1e2e00106ddf042fa47903e4b6897731408ea3ce5c66175eb7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "de99b40dfc49ff7d05272d2d7a51fadc4d492b75c6951f6e362b8a4f3fa28e70"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d0fe307892c47f6aea52e4aae3cecb499ff1d320c5cba3ffb8fa5c0f23809e1a"
+    },
+    {
+      "path": "sdk/ontology/objects/BuyerSurfaceSnapshot.ts",
+      "sha256": "deb8a744d3cefe8f3ed555e82adf5962b9edf05e0f2a399176592dac1a541dd4"
+    },
+    {
+      "path": "sdk/ontology/objects/ListingConcernFlag.ts",
+      "sha256": "e2640dbe77062448fd07209ae45089252dc70c9cab843cac520c08281c320a18"
+    },
+    {
+      "path": "sdk/ontology/objects/ListingGovernorDecision.ts",
+      "sha256": "d188723a8aa990e987d4c11c0b23fc1a45293f8b9791d379b35f518844067ab9"
+    },
+    {
+      "path": "sdk/ontology/objects/ListingRecord.ts",
+      "sha256": "8efdfbb52df5e5794ea2861570a5158333a47304e4472d93df8cbe0f1ea2486f"
+    },
+    {
+      "path": "sdk/ontology/objects/SellerProfile.ts",
+      "sha256": "d684e9f49377d52f203c3d28b94aa4c7cbbfd2877a8eec42f54f33fd2b5387ee"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
