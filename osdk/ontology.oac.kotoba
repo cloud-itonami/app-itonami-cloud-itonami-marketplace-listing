@@ -2,102 +2,95 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.marketplacelistingdiscovery.ontology
+(ontology cloud.itonami.marketplacelisting.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-17")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-marketplace-listing")
-  (:iri-base "https://itonami.cloud/ns/marketplace-listing-discovery#")
+  (:iri-base "https://itonami.cloud/ns/marketplace-listing#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :marketplace-listing-discovery/ListingRecord
+  (class :marketplace-listing/MarketplaceListingSchemeEntry
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-listing-discovery/DomainGovernedArtifact])
-    (:primary-key :marketplace-listing-discovery/entityId)
-    (:required [:marketplace-listing-discovery/entityId :marketplace-listing-discovery/titleDraft :marketplace-listing-discovery/descriptionDraft :marketplace-listing-discovery/categoryCode :marketplace-listing-discovery/authenticityScore :marketplace-listing-discovery/priceYen])
-    (:invariant "The advisor must never issue a publish or suppress decision; that authority belongs exclusively to the ListingGovernor.")
-    (:meaning "Generates listing copy and assesses authenticity without making admission decisions."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-listing/schemeEntryId)
+    (:required [:marketplace-listing/schemeEntryId :marketplace-listing/schemeCode :marketplace-listing/canonicalParentScheme :marketplace-listing/codebookDigest :marketplace-listing/revisionLabel])
+    (:invariant "Confirmed deterministically from official codebook + itonami/ontology/oac-keisan-shushu.kotoba.")
+    (:meaning "Canonical scheme entry implementing oac.ContentAddressedArtifact (MARKETPLACE-LISTING)"))
 
-  (class :marketplace-listing-discovery/ListingGovernorDecision
+  (class :marketplace-listing/MarketplaceListingConceptNode
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-listing-discovery/DomainGovernedArtifact])
-    (:primary-key :marketplace-listing-discovery/entityId)
-    (:required [:marketplace-listing-discovery/entityId :marketplace-listing-discovery/decisionCode :marketplace-listing-discovery/rationale :marketplace-listing-discovery/ruleSetVersion :marketplace-listing-discovery/decidedAt])
-    (:invariant "No listing may appear on the buyer surface without a corresponding governor decision with decisionCode 'publish'.")
-    (:meaning "Enforces admission rules and issues binding decisions on listing publication."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-listing/conceptNodeId)
+    (:required [:marketplace-listing/conceptNodeId :marketplace-listing/classificationCode :marketplace-listing/canonicalLabel :marketplace-listing/hierarchyDepth :marketplace-listing/parentConceptCode :marketplace-listing/schemeEntryId])
+    (:invariant "Every concept node binds to a schemeEntryId and official classificationCode.")
+    (:meaning "Individual node in MARKETPLACE-LISTING hierarchy"))
 
-  (class :marketplace-listing-discovery/BuyerSurfaceSnapshot
+  (class :marketplace-listing/MarketplaceListingCrosswalkEdge
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-listing-discovery/DomainGovernedArtifact])
-    (:primary-key :marketplace-listing-discovery/entityId)
-    (:required [:marketplace-listing-discovery/entityId :marketplace-listing-discovery/snapshotHash :marketplace-listing-discovery/listingCount :marketplace-listing-discovery/compiledAt :marketplace-listing-discovery/isPublished])
-    (:invariant "A snapshot with isPublished=true must not be modified; a new snapshot must be compiled and published instead.")
-    (:meaning "Ensures that a compiled buyer surface snapshot is immutable once published."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-listing/crosswalkEdgeId)
+    (:required [:marketplace-listing/crosswalkEdgeId :marketplace-listing/targetSchemeCode :marketplace-listing/targetConceptCode :marketplace-listing/mappingRelation :marketplace-listing/conceptNodeId])
+    (:invariant "Crosswalk edges carry non-empty targetSchemeCode and explicit mappingRelation.")
+    (:meaning "Cross-scheme semantic mapping edge for MARKETPLACE-LISTING"))
 
-  (class :marketplace-listing-discovery/SellerProfile
+  (class :marketplace-listing/MarketplaceListingReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-listing-discovery/DomainGovernedArtifact])
-    (:primary-key :marketplace-listing-discovery/entityId)
-    (:required [:marketplace-listing-discovery/entityId :marketplace-listing-discovery/sellerName :marketplace-listing-discovery/trustTier :marketplace-listing-discovery/joinedAt :marketplace-listing-discovery/isActive])
-    (:invariant "Listings from sellers with trustTier 'provisional' must be flagged for review before publication.")
-    (:meaning "Gates listing admission based on seller trust tier."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-listing/receiptId)
+    (:required [:marketplace-listing/receiptId :marketplace-listing/rootCid :marketplace-listing/storageBackend :marketplace-listing/verifiedAt :marketplace-listing/schemeEntryId])
+    (:invariant "r2Used=false; every receipt records a valid CIDv1 rootCid.")
+    (:meaning "Content-addressed Backblaze B2 persistence receipt for MARKETPLACE-LISTING"))
 
-  (class :marketplace-listing-discovery/ListingConcernFlag
-    (:extends [:kotoba/Resource])
-    (:implements [:marketplace-listing-discovery/DomainGovernedArtifact])
-    (:primary-key :marketplace-listing-discovery/entityId)
-    (:required [:marketplace-listing-discovery/entityId :marketplace-listing-discovery/concernType :marketplace-listing-discovery/severity :marketplace-listing-discovery/raisedAt :marketplace-listing-discovery/isResolved])
-    (:invariant "A listing with an unresolved concern of severity >= 4 must be suppressed until the concern is resolved.")
-    (:meaning "Tracks the lifecycle of listing concern flags from raise to resolution."))
+  (relation :marketplace-listing/schemeToConceptNodes
+    (:from :marketplace-listing/MarketplaceListingSchemeEntry)
+    (:to :marketplace-listing/MarketplaceListingConceptNode)
+    (:foreign-key :marketplace-listing/schemeEntryId))
 
-  (relation :marketplace-listing-discovery/listingHasGovernorDecision
-    (:from :marketplace-listing-discovery/ListingRecord)
-    (:to :marketplace-listing-discovery/ListingGovernorDecision)
-    (:foreign-key :marketplace-listing-discovery/entityId))
+  (relation :marketplace-listing/conceptToCrosswalkEdges
+    (:from :marketplace-listing/MarketplaceListingConceptNode)
+    (:to :marketplace-listing/MarketplaceListingCrosswalkEdge)
+    (:foreign-key :marketplace-listing/conceptNodeId))
 
-  (relation :marketplace-listing-discovery/listingBelongsToSeller
-    (:from :marketplace-listing-discovery/ListingRecord)
-    (:to :marketplace-listing-discovery/SellerProfile)
-    (:foreign-key :marketplace-listing-discovery/entityId))
+  (relation :marketplace-listing/schemeToReceipts
+    (:from :marketplace-listing/MarketplaceListingSchemeEntry)
+    (:to :marketplace-listing/MarketplaceListingReceipt)
+    (:foreign-key :marketplace-listing/schemeEntryId))
 
-  (relation :marketplace-listing-discovery/snapshotIncludesListing
-    (:from :marketplace-listing-discovery/BuyerSurfaceSnapshot)
-    (:to :marketplace-listing-discovery/ListingRecord)
-    (:foreign-key :marketplace-listing-discovery/entityId))
+  (cross-relation :marketplace-listing/marketplaceListingToRepositoryAnchor
+    (:from :marketplace-listing/MarketplaceListingSchemeEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :marketplace-listing/repositoryAnchorId))
 
-  (relation :marketplace-listing-discovery/listingHasConcernFlag
-    (:from :marketplace-listing-discovery/ListingRecord)
-    (:to :marketplace-listing-discovery/ListingConcernFlag)
-    (:foreign-key :marketplace-listing-discovery/entityId))
+  (cross-relation :marketplace-listing/marketplaceListingToCanonicalParent
+    (:from :marketplace-listing/MarketplaceListingSchemeEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/BunruiTaikeiScheme)
+    (:foreign-key :marketplace-listing/canonicalTargetId))
 
-  (action :marketplace-listing-discovery/draft-listing-copy
-    (:target :marketplace-listing-discovery/ListingRecord)
+  (action :marketplace-listing/confirm-taxonomy-scheme
+    (:target :marketplace-listing/MarketplaceListingSchemeEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invokes the ListingAdvisor to generate or revise title and description drafts for a listing."))
+    (:meaning "Confirm MARKETPLACE-LISTING scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run."))
 
-  (action :marketplace-listing-discovery/admit-listing-decision
-    (:target :marketplace-listing-discovery/ListingGovernorDecision)
+  (action :marketplace-listing/register-concept-node
+    (:target :marketplace-listing/MarketplaceListingConceptNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Issues a governor decision (publish, suppress, or flag) against a listing based on admission rules."))
+    (:meaning "Deterministically register a MARKETPLACE-LISTING concept node from the official codebook."))
 
-  (action :marketplace-listing-discovery/compile-buyer-snapshot
-    (:target :marketplace-listing-discovery/BuyerSurfaceSnapshot)
+  (action :marketplace-listing/record-crosswalk-edge
+    (:target :marketplace-listing/MarketplaceListingCrosswalkEdge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compiles all admission-cleared listings into a new buyer-facing snapshot for edge deployment."))
-
-  (action :marketplace-listing-discovery/raise-listing-concern
-    (:target :marketplace-listing-discovery/ListingConcernFlag)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Flags a listing concern for review by the governor or a human operator."))
-
-  (action :marketplace-listing-discovery/publish-snapshot-to-edge
-    (:target :marketplace-listing-discovery/BuyerSurfaceSnapshot)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a compiled snapshot as published and triggers deployment to the Cloudflare Worker."))
+    (:meaning "Record a verified crosswalk edge from MARKETPLACE-LISTING."))
 
 )
