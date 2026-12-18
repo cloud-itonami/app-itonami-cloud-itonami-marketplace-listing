@@ -1,21 +1,16 @@
-export {
-  admitListingDecision,
-  compileBuyerSnapshot,
-  draftListingCopy,
-  publishSnapshotToEdge,
-  raiseListingConcern,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BuyerSurfaceSnapshot,
-  ListingConcernFlag,
-  ListingGovernorDecision,
-  ListingRecord,
-  SellerProfile,
+  RepositoryAnchor,
+  MarketplaceListingConceptNode,
+  MarketplaceListingCrosswalkEdge,
+  MarketplaceListingReceipt,
+  MarketplaceListingSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
